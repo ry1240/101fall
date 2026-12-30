@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""100falls.xlsx から index.html、all_falls.xlsx から all_falls.html（すべての行った滝）を生成する。
+"""100falls.xlsx から index.html、all_falls.xlsx から all_falls.html（行った滝）を生成する。
 
 使い方: python uphtml.py [100falls.xlsx] [index.html] [all_falls.xlsx] [all_falls.html]
 all_falls.xlsx が無い場合は all_falls.html を作らず、index.html のリンクも付けない。
@@ -434,7 +434,7 @@ def build(rows, title, h1, nav, all_mode):
 
 # --- index.html ---
 rows = load_rows(src)
-nav = '<p class="nav"><a href="%s">すべての行った滝 →</a></p>' % os.path.basename(dst2) if have_all else ""
+nav = '<p class="nav" style="text-align:right"><a href="%s">行った滝 →</a></p>' % os.path.basename(dst2) if have_all else ""
 with open(dst, "w", encoding="utf-8") as fh:
     fh.write(build(rows, "日本の滝100選", "日本の滝100選", nav, False))
 print(f"OK: {len(rows)} falls -> {os.path.abspath(dst)}")
@@ -442,7 +442,7 @@ print(f"OK: {len(rows)} falls -> {os.path.abspath(dst)}")
 # --- all_falls.html ---
 if have_all:
     rows2 = load_all_rows(src2)
-    back = '<p class="nav"><a href="%s">← 日本の滝100選</a></p>' % os.path.basename(dst)
+    back = '<p class="nav"><a href="%s">← 100選</a></p>' % os.path.basename(dst)
     with open(dst2, "w", encoding="utf-8") as fh:
-        fh.write(build(rows2, "すべての行った滝", "すべての行った滝", back, True))
+        fh.write(build(rows2, "行った滝", "行った滝", back, True))
     print(f"OK: {len(rows2)} falls -> {os.path.abspath(dst2)}")
